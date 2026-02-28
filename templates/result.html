@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Study Plan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="result-body">
+
+<div class="result-container">
+
+    <h1>📅 Your Study Plan</h1>
+
+    <div class="table-wrapper">
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Subject</th>
+                    <th>Topic</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in timetable %}
+                <tr>
+                    <td class="date-cell">{{ item.date }}</td>
+                    <td>{{ item.subject }}</td>
+                    <td>{{ item.topic }}</td>
+                    <td>
+                        <select class="status-select">
+                            <option value="Pending">Pending</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="progress-section">
+        <h3>Progress</h3>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        <p id="progress-text">0% Completed</p>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

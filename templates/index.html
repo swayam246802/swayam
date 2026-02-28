@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Study Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="index-body">
+
+<div class="index-card">
+
+    <h1>📚 Smart Study Planner</h1>
+    <p class="subtitle">Drag subjects to prioritize them</p>
+
+    <form method="POST">
+
+        <div class="date-section">
+            <input type="date" name="start_date" required>
+            <input type="date" name="end_date" required>
+        </div>
+
+        <!-- SINGLE DRAG CONTAINER -->
+        <div id="subjects-container">
+
+            <!-- Subject 1 -->
+            <div class="subject-card" draggable="true">
+                <h3>Subject 1</h3>
+                <input type="text" name="subject1" placeholder="Subject Name" required>
+                <input type="text" name="subject1_topic1" placeholder="Topic 1 Name" required>
+                <input type="number" name="subject1_difficulty1" placeholder="Difficulty (1-5)" required>
+                <input type="text" name="subject1_topic2" placeholder="Topic 2 Name" required>
+                <input type="number" name="subject1_difficulty2" placeholder="Difficulty (1-5)" required>
+            </div>
+
+            <!-- Subject 2 -->
+            <div class="subject-card" draggable="true">
+                <h3>Subject 2</h3>
+                <input type="text" name="subject2" placeholder="Subject Name" required>
+                <input type="text" name="subject2_topic1" placeholder="Topic 1 Name" required>
+                <input type="number" name="subject2_difficulty1" placeholder="Difficulty (1-5)" required>
+                <input type="text" name="subject2_topic2" placeholder="Topic 2 Name" required>
+                <input type="number" name="subject2_difficulty2" placeholder="Difficulty (1-5)" required>
+            </div>
+
+            <!-- Subject 3 -->
+            <div class="subject-card" draggable="true">
+                <h3>Subject 3</h3>
+                <input type="text" name="subject3" placeholder="Subject Name" required>
+                <input type="text" name="subject3_topic1" placeholder="Topic 1 Name" required>
+                <input type="number" name="subject3_difficulty1" placeholder="Difficulty (1-5)" required>
+                <input type="text" name="subject3_topic2" placeholder="Topic 2 Name" required>
+                <input type="number" name="subject3_difficulty2" placeholder="Difficulty (1-5)" required>
+            </div>
+
+        </div>
+
+        <button type="submit">🚀 Generate Timetable</button>
+
+    </form>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
